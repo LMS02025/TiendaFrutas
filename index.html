@@ -433,6 +433,7 @@ body.lang-swap main,body.lang-swap .npanel .wrap{animation:langSwap .55s ease}
 @media(max-width:440px){.brand>div{display:none}.hdr-actions{margin-left:auto}}
 
 /* ====== Así Trabajamos ====== */
+.btn-asi.hero-asi{height:50px;margin-top:0;padding:0 24px 0 16px;font-size:14px}
 .cal-title{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .btn-asi{position:relative;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 14px;margin-top:10px;border-radius:999px;font:inherit;font-weight:700;font-size:14px;color:var(--forest);cursor:pointer;background:linear-gradient(#fffaf0,#fffaf0) padding-box,linear-gradient(120deg,#f6e2a6,#c6a052,#8a5d17,#f3d68a) border-box;border:2px solid transparent;box-shadow:0 10px 24px -14px rgba(155,90,31,.7);transition:transform .25s,box-shadow .25s;overflow:hidden}
 .btn-asi:hover{transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(155,90,31,.8)}
@@ -558,7 +559,7 @@ body.lang-swap main,body.lang-swap .npanel .wrap{animation:langSwap .55s ease}
       <p class="lead" data-i="heroP">Desde la refrescante sandía hasta las exóticas pitahayas: frutas, víveres y vegetales de los mejores productores dominicanos, elegidos con esmero para llegar frescos a su mesa y a su negocio.</p>
       <div class="cta">
         <a href="#catalogo" class="btn btn-primary"><span data-i="cta1">Explorar catálogo</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <button class="btn btn-ghost btn-tour" id="heroTour"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg><span data-i="cta3">Recorrido guiado</span></button>
+        <button class="btn-asi hero-asi" id="heroAsi" type="button"><svg class="lock" viewBox="0 0 32 40" aria-hidden="true"><defs><linearGradient id="lkGc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e2b54e"/><stop offset="1" stop-color="#9a6b1c"/></linearGradient></defs><path class="shackle" d="M9 18v-6a7 7 0 0 1 14 0v6" fill="none" stroke="url(#lkGc)" stroke-width="3.6" stroke-linecap="round"/><rect x="4" y="17" width="24" height="20" rx="5" fill="url(#lkGc)"/><rect class="glint" x="4" y="17" width="24" height="20" rx="5" fill="url(#lkGl)"/><circle cx="16" cy="25.5" r="2.6" fill="#6b4a12"/><path d="M16 27v4.5" stroke="#6b4a12" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i="asiBtn">Así Trabajamos</span></button>
       </div>
       <div class="hero-meta">
         <div><b id="statN">0</b><span data-i="stat1">productos</span></div>
@@ -1268,7 +1269,7 @@ function startTour(){if(Tour.on)return;Tour.on=true;Tour.t0=performance.now();Sn
 function stopTour(){Tour.on=false;cancelAnimationFrame(Tour.raf);tourBar.style.width="0%";paintTour()}
 function restartTour(){if(Tour.on)Tour.t0=performance.now()}
 tourBtn.addEventListener("click",()=>{Snd.click();Tour.on?stopTour():startTour()});
-$("#heroTour").addEventListener("click",()=>{Snd.click();openPanel(ORDER[0]);setTimeout(startTour,400)});
+$("#heroAsi").addEventListener("click",()=>$("#asiBtn").click());
 
 /* ================= CALENDARIO ================= */
 let calCat=CATS[1];
