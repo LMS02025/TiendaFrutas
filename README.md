@@ -34,6 +34,8 @@ Botón dorado junto a **Calendario de cosecha**. Cualquier visitante ve las foto
 - **Protección:** comparación en tiempo constante, pausa tras cada intento fallido y bloqueo de 15 minutos tras 5 errores por dirección IP (por instancia del servidor).
 - **Fotos de productos (mostrador):** con el candado abierto, el bloque "Fotos de productos" permite elegir un producto y subir su foto real (fondo blanco, una fruta entera y otra partida). Reemplaza la imagen para todos los visitantes; "Restaurar original" vuelve a la del catálogo. Se guardan en Blob bajo `productos/`.
 - **Código:** `api/asi-trabajamos.js` (GET lista las fotos y `?productos=1` las fotos de producto; POST `check`, `upload`, `delete`, `product`, `product-reset`).
+- **Rapidez y cupo gratuito:** las visitas leen un índice pequeño (`meta/manifest.json`) directamente desde la CDN de Blob, sin listar archivos; solo las subidas y borrados (con clave) listan y reescriben el índice. El plan Hobby incluye 1 GB de almacenamiento y 2.000 operaciones avanzadas al mes (subir y listar cuentan); cada subida usa 3. Con el candado abierto, un indicador muestra el espacio usado, las subidas del mes y cuántas fotos quedan; el servidor bloquea las subidas al 95 % del espacio o al llegar a 1.850 operaciones en el mes.
+- **Fotos del catálogo:** están en `img/` como archivos aparte (cacheados 7 días, ver `vercel.json`), por eso `index.html` pesa ~170 KB.
 - **Crédito de foto:** Hass — Ivar Leidus, Wikimedia Commons (CC BY-SA 4.0).
 
 ## Publicación en GitHub Pages
@@ -57,7 +59,9 @@ Botón dorado junto a **Calendario de cosecha**. Cualquier visitante ve las foto
 ## Estructura
 
 ```
-├── index.html          Tienda completa (≈0,8 MB, recursos embebidos)
+├── index.html          Tienda (~170 KB)
+├── img/                Fotos del catálogo y logo
+├── vercel.json         Caché de las fotos
 ├── api/asi-trabajamos.js  Función de la galería Así Trabajamos (Vercel)
 ├── package.json        Dependencia @vercel/blob
 ├── .nojekyll           Indica a GitHub Pages servir los archivos sin procesar
