@@ -26,8 +26,9 @@ const ip = (req) => String(req.headers["x-forwarded-for"] || "").split(",")[0].t
 const sha = (s) => createHash("sha256").update(String(s)).digest();
 function pinOk(pin) {
   const real = process.env.ASI_PIN;
-  if (!real || typeof pin !== "string" || !/^\d{4,8}$/.test(pin)) return false;
-  return timingSafeEqual(sha(pin), sha(real));
+  if (!real || typeof pin !== "string" || pin.length < 3 || pin.length > 32) return false;
+  // sin distinguir mayúsculas: el celular puede poner la primera letra en mayúscula
+  return timingSafeEqual(sha(pin.trim().toLowerCase()), sha(real.trim().toLowerCase()));
 }
 function blocked(k) { const f = fails.get(k); return f && f.n >= MAX_FAILS && Date.now() - f.t < BLOCK_MS; }
 function fail(k) { const f = fails.get(k); const n = f && Date.now() - f.t < BLOCK_MS ? f.n + 1 : 1; fails.set(k, { n, t: Date.now() }); }
