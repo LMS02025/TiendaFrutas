@@ -1136,7 +1136,7 @@ function renderGrid(){
       <span class="shine"></span>
       ${p.avail.length?`<span class="tag ${p.inSeason?"":"off"}"><i></i>${p.inSeason?t("tagIn"):t("tagNext")}</span>`:""}
       <span class="seen" title="✓">✓</span>
-      ${p.credit?`<span class="refimg">${esc(p.credit)}</span>`:REFIMG.has(p.id)?`<span class="refimg">${t("refImg")}</span>`:""}
+      ${p.credit?`<span class="refimg">${t("photoBy")} ${esc(p.credit)}</span>`:REFIMG.has(p.id)?`<span class="refimg">${t("refImg")}</span>`:""}
       <span class="info">${LEAF}${t("info")}</span>
     </div>
     <div class="body">
@@ -1240,7 +1240,7 @@ function renderPanel(id,dir=0){
   // escenario: entrada de la foto con dirección
   const fr=$("#npFruit"),img=$("#npImg");img.src=p.img;img.alt=pName(p);
   fr.classList.remove("enter-l","enter-r","enter-u");void fr.offsetWidth;fr.classList.add(dir>0?"enter-r":dir<0?"enter-l":"enter-u");
-  $("#npRef").textContent=p.credit||t("refImg");$("#npRef").style.display=(p.credit||REFIMG.has(id))?"":"none";
+  $("#npRef").textContent=p.credit?t("photoBy")+" "+p.credit:t("refImg");$("#npRef").style.display=(p.credit||REFIMG.has(id))?"":"none";
   burst(dir?14:18);
   const nl=k=>isEN()?NL_EN[k]:NL[k][0];
   $("#npLabel").innerHTML=`<h4>${t("nfTitle")}</h4><div class="per">${t("nfPer")}</div>
