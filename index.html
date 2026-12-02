@@ -473,6 +473,20 @@ body.lang-swap main,body.lang-swap .npanel .wrap{animation:langSwap .55s ease}
 .asi-up .st{width:100%;font-size:12.5px;color:var(--muted)}
 .asi-up .pbar{width:100%;height:5px;border-radius:3px;background:#efe8d8;overflow:hidden}
 .asi-up .pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--leaf));transition:width .3s}
+.asi-prod{margin:14px 24px 0;padding:18px;border:1px solid #e3d6b4;border-radius:18px;background:linear-gradient(180deg,#fffdf6,#fbf6ea);display:none;gap:16px;grid-template-columns:120px 1fr;align-items:center}
+.asi-prod.on{display:grid;animation:fadeUp .5s ease both}
+.asi-prod .pv{width:120px;height:120px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;overflow:hidden;position:relative}
+.asi-prod .pv img{width:92%;height:92%;object-fit:contain;mix-blend-mode:multiply}
+.asi-prod .pv small{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.asi-prod h4{font-family:var(--serif);font-size:22px;color:var(--forest);line-height:1.1}
+.asi-prod p{font-size:12.5px;color:var(--muted);margin:4px 0 10px}
+.asi-prod .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.asi-prod select{height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 12px;font:inherit;font-size:14px;min-width:200px}
+.asi-prod input[type=file]{display:none}
+.asi-prod label.pick{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;background:var(--forest);color:#f3efe4;font-weight:600;font-size:13px;cursor:pointer}
+.asi-prod label.pick.alt{background:var(--leaf)}
+.asi-prod .reset{height:42px;padding:0 14px;border-radius:999px;border:1px solid #cdbf9f;font-size:13px;font-weight:600;color:var(--forest)}
+@media(max-width:600px){.asi-prod{margin:12px 14px 0;grid-template-columns:1fr}.asi-prod .pv{width:100%;height:180px}.asi-prod select{width:100%}}
 .asi-grid{columns:3 260px;column-gap:14px;padding:20px 24px 28px}
 .asi-ph{break-inside:avoid;margin:0 0 14px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow);position:relative;animation:fadeUp .6s ease both}
 .asi-ph img{width:100%;display:block;cursor:zoom-in;transition:transform .8s}
@@ -673,6 +687,14 @@ body.lang-swap main,body.lang-swap .npanel .wrap{animation:langSwap .55s ease}
       <label class="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg><span data-i="asiGal">Elegir de la galería</span><input type="file" id="asiFileIn" accept="image/*" multiple></label>
       <input type="text" id="asiCap" maxlength="90" data-ip="asiCapP" placeholder="Descripción (opcional): ej. Cosecha de mango en San Cristóbal">
       <div class="pbar"><i id="asiBar"></i></div><div class="st" id="asiSt"></div>
+    </div>
+    <div class="asi-prod" id="asiProd">
+      <div class="pv"><img id="prodPv" alt=""><small id="prodPvL"></small></div>
+      <div><h4 data-i="prodH">Fotos de productos (mostrador)</h4><p data-i="prodP">Reemplace la imagen de un producto por una foto real.</p>
+        <div class="row2"><select id="prodSel" data-ia="prodSel"></select>
+          <label class="pick alt"><span data-i="prodCam">Tomar foto</span><input type="file" id="prodCamIn" accept="image/*" capture="environment"></label>
+          <label class="pick"><span data-i="prodGal">Elegir foto</span><input type="file" id="prodFileIn" accept="image/*"></label>
+          <button type="button" class="reset" id="prodReset" data-i="prodReset">Restaurar original</button></div></div>
     </div>
     <div class="asi-grid" id="asiGrid"></div>
   </div>
@@ -885,7 +907,7 @@ cta1:"Explorar catálogo",cta3:"Recorrido guiado",stat1:"productos",stat2:"en te
 catEye:"Catálogo 2026",catH:"Nuestra <em>selección</em>",catP:"Cada producto se elige por su calidad, sabor y frescura. Toque una fruta para ver su información nutricional y sus usos; agréguela a su pedido y le enviaremos una cotización.",
 search:"Buscar producto…",all:"Todos",inSeasonChip:"En temporada",tagIn:"En temporada",tagNext:"Próxima cosecha",unit:"Por caja · cotizar",add:"Añadir",info:"Nutrición y usos",empty:"No hay productos que coincidan.",
 disc:"Descubiertos",discOf:"de",
-calEye:"Planificación de compras",calH:"Calendario de <em>cosecha</em>",asiBtn:"Así Trabajamos",asiEye:"Del campo a su mesa",asiSub:"Fotos reales de nuestra cosecha, selección y empaque.",asiGo:"Abrir",asiPinA:"Clave",asiLockA:"Candado: abrir o cerrar para subir fotos",asiCam:"Tomar foto",asiGal:"Elegir de la galería",asiCapP:"Descripción (opcional): ej. Cosecha de mango en San Cristóbal",asiEmptyH:"Pronto compartiremos nuestro trabajo",asiEmptyP:"Aquí verá fotos de la cosecha, la selección y el empaque.",asiLoading:"Cargando fotos…",asiWrong:"Clave incorrecta.",asiBlocked:"Demasiados intentos. Espere 15 minutos.",asiOpened:"Candado abierto: ya puede subir fotos.",asiClosed:"Candado cerrado.",asiUploading:"Subiendo {i} de {n}…",asiDone:"¡Listo! {n} foto(s) publicada(s).",asiErr:"No se pudo subir una foto. Intente de nuevo.",asiDelQ:"¿Eliminar esta foto?",asiOffline:"La galería funciona en la tienda publicada (tiendafrutas.vercel.app).",asiAsk:"Ingrese la clave para subir fotos",lg1:"Pico de producción",lg2:"Disponible",lg3:"Fuera de temporada",lg4:"Mes actual",product:"Producto",
+calEye:"Planificación de compras",calH:"Calendario de <em>cosecha</em>",asiBtn:"Así Trabajamos",asiEye:"Del campo a su mesa",asiSub:"Fotos reales de nuestra cosecha, selección y empaque.",asiGo:"Abrir",asiPinA:"Clave",asiLockA:"Candado: abrir o cerrar para subir fotos",asiCam:"Tomar foto",asiGal:"Elegir de la galería",asiCapP:"Descripción (opcional): ej. Cosecha de mango en San Cristóbal",asiEmptyH:"Pronto compartiremos nuestro trabajo",asiEmptyP:"Aquí verá fotos de la cosecha, la selección y el empaque.",asiLoading:"Cargando fotos…",asiWrong:"Clave incorrecta.",asiBlocked:"Demasiados intentos. Espere 15 minutos.",asiOpened:"Candado abierto: ya puede subir fotos.",asiClosed:"Candado cerrado.",asiUploading:"Subiendo {i} de {n}…",asiDone:"¡Listo! {n} foto(s) publicada(s).",asiErr:"No se pudo subir una foto. Intente de nuevo.",asiDelQ:"¿Eliminar esta foto?",asiOffline:"La galería funciona en la tienda publicada (tiendafrutas.vercel.app).",asiAsk:"Ingrese la clave para subir fotos",photoBy:"Foto:",prodH:"Fotos de productos (mostrador)",prodP:"Reemplace la imagen de un producto por una foto real: fondo blanco, buena luz, una fruta entera y otra partida.",prodSel:"Producto",prodCam:"Tomar foto",prodGal:"Elegir foto",prodReset:"Restaurar original",prodOk:"Foto de {p} actualizada.",prodResetOk:"Se restauró la imagen original de {p}.",prodCur:"Actual",prodReal:"foto real",prodRef:"referencial",prodCat:"catálogo",lg1:"Pico de producción",lg2:"Disponible",lg3:"Fuera de temporada",lg4:"Mes actual",product:"Producto",
 abEye:"Nosotros",abQ:"“Nos comprometemos a ser su socio de confianza para llevar <em>lo mejor de la naturaleza</em> a su establecimiento, asegurando la más alta calidad en cada entrega.”",
 p1:"Selección",p1t:"Producto elegido a mano, pieza por pieza.",p2:"Frescura",p2t:"Directo de los productores más destacados.",p3:"Confianza",p3t:"Calidad constante en cada entrega.",
 ftThanks:"Gracias por su atención y confianza en nuestra marca. Esperamos la oportunidad de colaborar con usted y brindarle el mejor servicio posible.",ftContact:"Contacto",ftAddr:"Dirección",ftCountry:"República Dominicana",ftCo:"Empresa",ftReg:"Registro No.",ftProud:"Hecho con orgullo en la República Dominicana 🇩🇴",
@@ -906,7 +928,7 @@ cta1:"Explore catalog",cta3:"Guided tour",stat1:"products",stat2:"in season toda
 catEye:"2026 Catalog",catH:"Our <em>selection</em>",catP:"Every product is chosen for its quality, flavor and freshness. Tap a fruit to see its nutrition facts and uses; add it to your order and we will send you a quote.",
 search:"Search product…",all:"All",inSeasonChip:"In season",tagIn:"In season",tagNext:"Upcoming harvest",unit:"Per box · quote",add:"Add",info:"Nutrition & uses",empty:"No matching products.",
 disc:"Discovered",discOf:"of",
-calEye:"Purchase planning",calH:"Harvest <em>calendar</em>",asiBtn:"How We Work",asiEye:"From the field to your table",asiSub:"Real photos of our harvest, sorting and packing.",asiGo:"Open",asiPinA:"PIN",asiLockA:"Lock: open or close to upload photos",asiCam:"Take photo",asiGal:"Choose from gallery",asiCapP:"Description (optional): e.g. Mango harvest in San Cristóbal",asiEmptyH:"We will share our work soon",asiEmptyP:"Here you will see photos of harvesting, sorting and packing.",asiLoading:"Loading photos…",asiWrong:"Wrong PIN.",asiBlocked:"Too many attempts. Please wait 15 minutes.",asiOpened:"Lock open: you can upload photos now.",asiClosed:"Lock closed.",asiUploading:"Uploading {i} of {n}…",asiDone:"Done! {n} photo(s) published.",asiErr:"A photo could not be uploaded. Please try again.",asiDelQ:"Delete this photo?",asiOffline:"The gallery works on the published store (tiendafrutas.vercel.app).",asiAsk:"Enter the PIN to upload photos",lg1:"Peak production",lg2:"Available",lg3:"Out of season",lg4:"Current month",product:"Product",
+calEye:"Purchase planning",calH:"Harvest <em>calendar</em>",asiBtn:"How We Work",asiEye:"From the field to your table",asiSub:"Real photos of our harvest, sorting and packing.",asiGo:"Open",asiPinA:"PIN",asiLockA:"Lock: open or close to upload photos",asiCam:"Take photo",asiGal:"Choose from gallery",asiCapP:"Description (optional): e.g. Mango harvest in San Cristóbal",asiEmptyH:"We will share our work soon",asiEmptyP:"Here you will see photos of harvesting, sorting and packing.",asiLoading:"Loading photos…",asiWrong:"Wrong PIN.",asiBlocked:"Too many attempts. Please wait 15 minutes.",asiOpened:"Lock open: you can upload photos now.",asiClosed:"Lock closed.",asiUploading:"Uploading {i} of {n}…",asiDone:"Done! {n} photo(s) published.",asiErr:"A photo could not be uploaded. Please try again.",asiDelQ:"Delete this photo?",asiOffline:"The gallery works on the published store (tiendafrutas.vercel.app).",asiAsk:"Enter the PIN to upload photos",photoBy:"Photo:",prodH:"Product photos (display)",prodP:"Replace a product image with a real photo: white background, good light, one whole fruit and one cut.",prodSel:"Product",prodCam:"Take photo",prodGal:"Choose photo",prodReset:"Restore original",prodOk:"Photo of {p} updated.",prodResetOk:"Original image of {p} restored.",prodCur:"Current",prodReal:"real photo",prodRef:"reference",prodCat:"catalog",lg1:"Peak production",lg2:"Available",lg3:"Out of season",lg4:"Current month",product:"Product",
 abEye:"About us",abQ:"“We are committed to being your trusted partner, bringing <em>the best of nature</em> to your business and ensuring the highest quality in every delivery.”",
 p1:"Selection",p1t:"Hand-picked, piece by piece.",p2:"Freshness",p2t:"Straight from leading growers.",p3:"Trust",p3t:"Consistent quality in every delivery.",
 ftThanks:"Thank you for your interest and trust in our brand. We look forward to working with you and providing the best possible service.",ftContact:"Contact",ftAddr:"Address",ftCountry:"Dominican Republic",ftCo:"Company",ftReg:"Registration No.",ftProud:"Proudly made in the Dominican Republic 🇩🇴",
@@ -1114,7 +1136,7 @@ function renderGrid(){
       <span class="shine"></span>
       ${p.avail.length?`<span class="tag ${p.inSeason?"":"off"}"><i></i>${p.inSeason?t("tagIn"):t("tagNext")}</span>`:""}
       <span class="seen" title="✓">✓</span>
-      ${REFIMG.has(p.id)?`<span class="refimg">${t("refImg")}</span>`:""}
+      ${p.credit?`<span class="refimg">${esc(p.credit)}</span>`:REFIMG.has(p.id)?`<span class="refimg">${t("refImg")}</span>`:""}
       <span class="info">${LEAF}${t("info")}</span>
     </div>
     <div class="body">
@@ -1218,7 +1240,7 @@ function renderPanel(id,dir=0){
   // escenario: entrada de la foto con dirección
   const fr=$("#npFruit"),img=$("#npImg");img.src=p.img;img.alt=pName(p);
   fr.classList.remove("enter-l","enter-r","enter-u");void fr.offsetWidth;fr.classList.add(dir>0?"enter-r":dir<0?"enter-l":"enter-u");
-  $("#npRef").style.display=REFIMG.has(id)?"":"none";
+  $("#npRef").textContent=p.credit||t("refImg");$("#npRef").style.display=(p.credit||REFIMG.has(id))?"":"none";
   burst(dir?14:18);
   const nl=k=>isEN()?NL_EN[k]:NL[k][0];
   $("#npLabel").innerHTML=`<h4>${t("nfTitle")}</h4><div class="per">${t("nfPer")}</div>
@@ -1227,7 +1249,7 @@ function renderPanel(id,dir=0){
    ${nrow(t("carb"),b.carb,"g","carb")}${nrow(t("fib"),b.fib,"g","fib")}${nrow(t("prot"),b.prot,"g","prot")}${nrow(t("fat"),b.fat,"g","fat")}
    ${Object.keys(b.x).length?`<div class="nsub">${t("vitmin")}</div>`+Object.entries(b.x).map(([k,v])=>nrow(nl(k),v,NL[k][1].replace("µg EAR",isEN()?"µg RAE":"µg EAR"),k)).join(""):""}
    ${extra?`<div class="nextra">${esc(extra)}</div>`:""}
-   <p class="nnote">${t("nfNote")} ${esc(ref)}${REFIMG.has(id)?" "+t("refNote"):""}</p>`;
+   <p class="nnote">${t("nfNote")} ${esc(ref)}${p.credit?" "+t("photoBy")+" "+esc(p.credit)+".":REFIMG.has(id)?" "+t("refNote"):""}</p>`;
   $("#npUses").innerHTML=`<span class="eyebrow">${t("kitchen")}</span><h4 style="margin-top:8px">${t("uses")}</h4>
    <ul>${pUses(p).map((u,i)=>`<li style="transition-delay:${120+i*70}ms"><i>${i+1}</i>${esc(u)}</li>`).join("")}</ul>
    <div class="prep"><b>${t("prep")}</b>${esc(pPrep(p))}</div>
@@ -1321,7 +1343,7 @@ $("#langBtn").addEventListener("click",()=>{LANG=isEN()?"es":"en";try{localStora
     loading=false;renderAsi();
   }
   async function post(body){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}return{status:r.status,j}}
-  function setOpen(v){
+  function setOpen(v){document.getElementById("asiProd").classList.toggle("on",v);if(v&&window.paintProdAdmin)paintProdAdmin();
     lockBtn.classList.toggle("is-open",v);box.classList.toggle("unlocked",v);up.classList.toggle("on",v);
     $("#asiBtn").classList.toggle("is-open",v);
     if(!v){pin=null;pinIn.value="";st.textContent="";bar.style.width="0%"}
@@ -1373,6 +1395,44 @@ $("#langBtn").addEventListener("click",()=>{LANG=isEN()?"es":"en";try{localStora
   });
   $("#asiLight").addEventListener("click",()=>$("#asiLight").classList.remove("on"));
   addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#asiLight").classList.contains("on"))$("#asiLight").classList.remove("on");else if(wrap.classList.contains("on"))close()}});
+})();
+/* ================= FOTOS REALES DE PRODUCTO (mostrador) ================= */
+(function(){
+  const API="/api/asi-trabajamos";
+  const slug=p=>p.name.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  P.forEach(p=>{p.orig=p.img;p.slug=slug(p)});
+  function refreshAll(){renderGrid();if(window.rebuildRing)rebuildRing();renderCart();if(Panel.on)renderPanel(Panel.id,0);paintProdAdmin()}
+  function apply(map){
+    P.forEach(p=>{const m=map[p.slug];if(m){p.img=m.url;p.credit=m.credit||"";p.real=true;REFIMG.delete(p.id)}else{p.img=p.orig;p.credit="";p.real=false;if(p.id<8)REFIMG.add(p.id)}});
+    refreshAll();
+  }
+  async function load(){if(location.protocol==="file:")return;try{const r=await fetch(API+"?productos=1",{cache:"no-store"});const j=await r.json();apply(j.productos||{})}catch(e){}}
+  const sel=$("#prodSel");
+  window.paintProdAdmin=function(){
+    const v=sel.value;
+    sel.innerHTML=CATS.slice(1).map(c=>`<optgroup label="${esc(pCat(c))}">`+P.filter(p=>p.cat===c).map(p=>`<option value="${p.id}">${p.real?"● ":""}${esc(pName(p))}</option>`).join("")+`</optgroup>`).join("");
+    sel.value=v||"0";const p=P[+sel.value];
+    $("#prodPv").src=p.img;$("#prodPvL").textContent=`${t("prodCur")}: ${p.real?t("prodReal"):REFIMG.has(p.id)?t("prodRef"):t("prodCat")}`;
+  };
+  sel.addEventListener("change",()=>{Snd.click();paintProdAdmin()});
+  async function toJpeg(file){
+    let src;try{src=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){src=await new Promise((ok,ko)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ko;im.src=URL.createObjectURL(file)})}
+    const k=Math.min(1,1200/Math.max(src.width,src.height));const c=document.createElement("canvas");c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);
+    const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.86);
+  }
+  async function post(body){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});return r.status}
+  const pinNow=()=>document.getElementById("asiPin").value.trim();
+  const msg=(m,ok)=>{const e=$("#asiMsg");e.textContent=m;e.style.color=ok?"var(--leaf)":"#a3321f"};
+  async function upload(file){
+    const p=P[+sel.value];if(!file)return;
+    try{const data=await toJpeg(file);const st=await post({action:"product",pin:pinNow(),slug:p.slug,data});
+      if(st===200){Snd.add();msg(t("prodOk").replace("{p}",pName(p)),true);await load()}else msg(st===401?t("asiWrong"):t("asiErr"))}catch(e){msg(t("asiErr"))}
+  }
+  $("#prodCamIn").addEventListener("change",e=>{upload(e.target.files[0]);e.target.value=""});
+  $("#prodFileIn").addEventListener("change",e=>{upload(e.target.files[0]);e.target.value=""});
+  $("#prodReset").addEventListener("click",async()=>{const p=P[+sel.value];if(!p.real)return;const st=await post({action:"product-reset",pin:pinNow(),slug:p.slug});if(st===200){Snd.remove();msg(t("prodResetOk").replace("{p}",pName(p)),true);await load()}});
+  window.loadProductPhotos=load;
+  load();
 })();
 paintBadge();applyLang(true);
 

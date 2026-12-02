@@ -32,7 +32,9 @@ Botón dorado junto a **Calendario de cosecha**. Cualquier visitante ve las foto
 - **Almacenamiento:** Vercel Blob (`tiendafrutas-asi-trabajamos`), conectado al proyecto con la variable `BLOB_READ_WRITE_TOKEN`.
 - **Clave:** variable secreta `ASI_PIN` en Vercel (4 a 8 dígitos). Se verifica solo en el servidor; no aparece en la página. Para cambiarla: Vercel → proyecto → Settings → Environment Variables → `ASI_PIN`, y volver a publicar.
 - **Protección:** comparación en tiempo constante, pausa tras cada intento fallido y bloqueo de 15 minutos tras 5 errores por dirección IP (por instancia del servidor).
-- **Código:** `api/asi-trabajamos.js` (GET lista las fotos; POST `check`, `upload`, `delete`).
+- **Fotos de productos (mostrador):** con el candado abierto, el bloque "Fotos de productos" permite elegir un producto y subir su foto real (fondo blanco, una fruta entera y otra partida). Reemplaza la imagen para todos los visitantes; "Restaurar original" vuelve a la del catálogo. Se guardan en Blob bajo `productos/`.
+- **Código:** `api/asi-trabajamos.js` (GET lista las fotos y `?productos=1` las fotos de producto; POST `check`, `upload`, `delete`, `product`, `product-reset`).
+- **Crédito de foto:** Hass — Ivar Leidus, Wikimedia Commons (CC BY-SA 4.0).
 
 ## Publicación en GitHub Pages
 
