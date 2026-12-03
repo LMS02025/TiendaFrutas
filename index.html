@@ -530,7 +530,7 @@ label.pick.off{opacity:.4;pointer-events:none}
 .btn-pdf.busy{opacity:.6;pointer-events:none}
 .print-cover,.print-back,.grp-head{display:none}
 @media print{
-  @page{size:A4;margin:10mm}
+  @page{margin:10mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
   body{background:#fff}
   .topbar,header.site,.hero,.marquee,.toolbar,#temporadas,#nosotros,footer,.flag,.toast,.npanel,.nscrim,.drawer,.scrim,#asiWrap,.sec-head,.print-back{display:none!important}
@@ -664,7 +664,7 @@ label.pick.off{opacity:.4;pointer-events:none}
       <div class="chips" id="chips"></div>
       <div class="tool-r">
         <div class="disc-pill" id="discPill" title=""><span id="discPillTxt"></span><span class="dbar"><b id="discPillBar"></b></span></div>
-        <button class="btn-pdf" id="pdfBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i="pdf">Descargar catálogo PDF</span></button>
+        <a class="btn-pdf" id="pdfBtn" href="catalogo/Catalogo-Rodriguez-Alcantara-ES.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i="pdf">Descargar catálogo PDF</span></a>
         <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" data-ip="search" placeholder="Buscar producto…" autocomplete="off"></label>
       </div>
     </div>
@@ -1276,25 +1276,7 @@ $("#sendBtn").addEventListener("click",()=>{if(!Object.keys(cart).length){Snd.re
 $("#copyBtn").addEventListener("click",async()=>{if(!Object.keys(cart).length)return;try{await navigator.clipboard.writeText(orderText());Snd.send();toastMsg(t("copied"))}catch(e){toastMsg(t("copyFail"))}});
 
 const toast=$("#toast");let tt;
-setTimeout(()=>{
-/* ================= CATÁLOGO PDF ================= */
-(function(){
-  const btn=$("#pdfBtn");let prev=null;
-  function restore(){if(!prev)return;window.__setPrinting(false);cat=prev.cat;onlySeason=prev.onlySeason;query=prev.query;prev=null;renderChips();renderGrid();btn.classList.remove("busy")}
-  addEventListener("afterprint",restore);
-  btn.addEventListener("click",async()=>{
-    Snd.click();btn.classList.add("busy");
-    prev={cat,onlySeason,query};cat="Todos";onlySeason=false;query="";window.__setPrinting(true);renderGrid();
-    $("#printIdx").innerHTML=CATS.slice(1).map((c,i)=>`<span>${String(i+1).padStart(2,"0")}</span><span>${esc(pCat(c))} · ${P.filter(p=>p.cat===c).length} ${t("prods")}</span>`).join("");
-    toastMsg(t("pdfWait"));
-    const imgs=[...document.querySelectorAll("#grid img,.print-cover img,.print-back img")];
-    imgs.forEach(im=>im.loading="eager");
-    grid.querySelectorAll(".card").forEach(c=>c.classList.add("in"));
-    await Promise.all(imgs.map(im=>im.complete&&im.naturalWidth?0:new Promise(r=>{im.addEventListener("load",r,{once:true});im.addEventListener("error",r,{once:true});setTimeout(r,5000)})));
-    window.print();
-  });
-})();
-},0);
+$("#pdfBtn").addEventListener("click",()=>Snd.click());
 function showToast(p){$("#toastImg").src=p.img;$("#toastTxt").innerHTML=`<b>${esc(pName(p))}</b> ${t("added")}`;toast.querySelector(".ti").style.display="";toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2200)}
 function toastMsg(m){$("#toastTxt").textContent=m;toast.querySelector(".ti").style.display="none";toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2600)}
 
@@ -1398,6 +1380,7 @@ function applyLang(first){
   document.querySelectorAll("[data-it]").forEach(el=>el.title=t(el.dataset.it));
   document.querySelectorAll("#langBtn .opt").forEach(o=>o.classList.toggle("sel",o.dataset.l===LANG));
   $("#langBtn").classList.toggle("en",isEN());
+  $("#pdfBtn").href="catalogo/Catalogo-Rodriguez-Alcantara-"+(isEN()?"EN":"ES")+".pdf";
   renderChips();renderGrid();renderCal();renderMarquee();renderCart();fillSelect();paintDisc();paintTour();if(window.renderAsi)renderAsi();if(window.paintProdAdmin)paintProdAdmin();if(window.paintQuota)paintQuota();
   if(window.rebuildRing)window.rebuildRing();
   if(Panel.on)renderPanel(Panel.id,0);
