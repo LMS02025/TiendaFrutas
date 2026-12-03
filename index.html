@@ -524,6 +524,41 @@ label.pick.off{opacity:.4;pointer-events:none}
 .ask{width:100%;justify-content:center}
 .ask svg{width:16px;height:16px}
 .ask:hover{background:#1f7a45}
+.btn-pdf{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--forest);color:var(--forest);font-size:13px;font-weight:600;background:transparent;transition:background .2s,color .2s}
+.btn-pdf:hover{background:var(--forest);color:#f3efe4}
+.btn-pdf svg{width:16px;height:16px}
+.btn-pdf.busy{opacity:.6;pointer-events:none}
+.print-cover,.print-back,.grp-head{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
+  body{background:#fff}
+  .topbar,header.site,.hero,.marquee,.toolbar,#temporadas,#nosotros,footer,.flag,.toast,.npanel,.nscrim,.drawer,.scrim,#asiWrap,.sec-head{display:none!important}
+  section#catalogo{padding:0!important}
+  .wrap{max-width:none!important;padding:0!important}
+  .print-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:268mm;break-after:page;border-top:3px solid var(--earth)}
+  .print-cover img{width:62mm;margin-bottom:12mm}
+  .print-cover h1{font-family:var(--serif);font-size:32pt;color:var(--forest);margin:0 0 4mm;font-weight:500}
+  .print-cover p{color:var(--muted);font-size:11pt;margin:1mm 0}
+  .print-cover .idx{margin-top:14mm;display:grid;grid-template-columns:auto auto;gap:2mm 10mm;text-align:left;font-size:11pt}
+  .print-cover .idx span:nth-child(odd){color:var(--gold);font-weight:700}
+  .print-back{display:block;break-before:page;padding-top:30mm;text-align:center}
+  .print-back img{width:44mm;margin-bottom:6mm}
+  .print-back p{font-size:11pt;color:var(--ink);margin:2mm 0}
+  .grid{display:block!important;font-size:0;margin-right:-4mm;orphans:1;widows:1}
+  .grid>.grp-head{display:flex;align-items:baseline;gap:4mm;font-size:12px;margin:0 4mm 4mm 0;padding-top:3mm;border-bottom:1px solid var(--line);break-after:avoid}
+  .grp-head .n{font-family:var(--serif);font-size:26pt;line-height:1;color:var(--gold)}
+  .grp-head h3{font-family:var(--serif);font-size:19pt;font-weight:500;color:var(--forest);margin:0}
+  .grp-head small{margin-left:auto;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .grid>.card{display:inline-block!important;vertical-align:top;width:calc(33.333% - 4mm);margin:0 4mm 4mm 0;font-size:12px;opacity:1!important;translate:none!important;transform:none!important;box-shadow:none!important;border:1px solid var(--line);break-inside:avoid}
+  .card .media{aspect-ratio:4/3}
+  .card .ph-wrap{position:absolute!important;inset:5% 8%;width:auto!important;height:auto!important;transform:none!important;translate:none!important;opacity:1!important}
+  .card .ph-wrap img{width:100%;height:100%;object-fit:contain;translate:none!important;transform:none!important}
+  .ask,.info,.seen,.shine,.sh,.refimg,.card .cat,.card .tag{display:none!important}
+  .body{padding:3mm 4mm 4mm}
+  .card h3{font-size:13pt;margin:0 0 1mm}
+  .months{margin:2mm 0 0}
+}
 </style>
 </head>
 <body>
@@ -587,6 +622,7 @@ label.pick.off{opacity:.4;pointer-events:none}
 </div>
 
 <main id="top">
+<div class="print-cover"><img src="img/logo.webp" alt=""><h1 data-i="pcH">Catálogo de productos</h1><p data-i="pcSub">Frutas, víveres y vegetales de la República Dominicana</p><p>2026 – 2027</p><div class="idx" id="printIdx"></div></div>
 <section class="hero" style="padding:0">
   <canvas id="leaves"></canvas>
   <div class="wrap">
@@ -627,6 +663,7 @@ label.pick.off{opacity:.4;pointer-events:none}
       <div class="chips" id="chips"></div>
       <div class="tool-r">
         <div class="disc-pill" id="discPill" title=""><span id="discPillTxt"></span><span class="dbar"><b id="discPillBar"></b></span></div>
+        <button class="btn-pdf" id="pdfBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i="pdf">Descargar catálogo PDF</span></button>
         <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" data-ip="search" placeholder="Buscar producto…" autocomplete="off"></label>
       </div>
     </div>
@@ -663,6 +700,7 @@ label.pick.off{opacity:.4;pointer-events:none}
 </section>
 </main>
 
+<div class="print-back"><img src="img/logo.webp" alt=""><p><b>Agro Exportadora Rodríguez Alcantara S.R.L.</b></p><p data-i="pbReg">Registro 132844513</p><p>El Pueblecito, C/ Principal No. 94, San Cristóbal 91000, República Dominicana</p><p>+1 829 477 5951 · @agroexportadora.ra</p></div>
 <footer id="contacto">
   <div class="wrap">
     <div class="grid4">
@@ -934,7 +972,7 @@ panelAria:"Información nutricional y usos",prev:"Anterior",next:"Siguiente",clo
 tour:"Recorrido guiado",tourOn:"Recorrido en curso",tourStart:"Iniciar o pausar recorrido guiado",
 heroEye:"Agro Exportadora · San Cristóbal, R. D.",heroH:"La cosecha del Caribe, <em>seleccionada a mano.</em>",heroP:"Desde la refrescante sandía hasta las exóticas pitahayas: frutas, víveres y vegetales de los mejores productores dominicanos, elegidos con esmero para llegar frescos a su mesa y a su negocio.",
 cta1:"Explorar catálogo",cta3:"Recorrido guiado",stat1:"productos",stat2:"en temporada hoy",stat3:"meses de cosecha",ringAria:"Carrusel de la marca",
-catEye:"Catálogo 2026",catH:"Nuestra <em>selección</em>",catP:"Cada producto se elige por su calidad, sabor y frescura. Toque una fruta para ver su información nutricional y sus usos; consulte su disponibilidad directamente por WhatsApp.",waAria:"Escríbanos por WhatsApp",ask:"Consultar disponibilidad",askMsg:"Hola, Agro Exportadora Rodríguez Alcantara. Quisiera consultar disponibilidad de:",
+catEye:"Catálogo 2026",catH:"Nuestra <em>selección</em>",catP:"Cada producto se elige por su calidad, sabor y frescura. Toque una fruta para ver su información nutricional y sus usos; consulte su disponibilidad directamente por WhatsApp.",waAria:"Escríbanos por WhatsApp",pdf:"Descargar catálogo PDF",pcH:"Catálogo de productos",pcSub:"Frutas, víveres y vegetales de la República Dominicana",pbReg:"Registro 132844513",prods:"productos",pdfWait:"Preparando el catálogo…",ask:"Consultar disponibilidad",askMsg:"Hola, Agro Exportadora Rodríguez Alcantara. Quisiera consultar disponibilidad de:",
 search:"Buscar producto…",all:"Todos",inSeasonChip:"En temporada",tagIn:"En temporada",tagNext:"Próxima cosecha",unit:"Por caja · cotizar",add:"Añadir",info:"Nutrición y usos",empty:"No hay productos que coincidan.",
 disc:"Descubiertos",discOf:"de",
 calEye:"Planificación de compras",calH:"Calendario de <em>cosecha</em>",asiBtn:"Así Trabajamos",asiEye:"Del campo a su mesa",asiSub:"Fotos reales de nuestra cosecha, selección y empaque.",asiGo:"Abrir",asiPinA:"Clave",asiLockA:"Candado: abrir o cerrar para subir fotos",asiCam:"Tomar foto",asiGal:"Elegir de la galería",asiCapP:"Descripción (opcional): ej. Cosecha de mango en San Cristóbal",asiEmptyH:"Pronto compartiremos nuestro trabajo",asiEmptyP:"Aquí verá fotos de la cosecha, la selección y el empaque.",asiLoading:"Cargando fotos…",asiWrong:"Clave incorrecta.",asiBlocked:"Demasiados intentos. Espere 15 minutos.",asiOpened:"Candado abierto: ya puede subir fotos.",asiClosed:"Candado cerrado.",asiUploading:"Subiendo {i} de {n}…",asiDone:"¡Listo! {n} foto(s) publicada(s).",asiErr:"No se pudo subir una foto. Intente de nuevo.",asiDelQ:"¿Eliminar esta foto?",asiOffline:"La galería funciona en la tienda publicada (tiendafrutas.vercel.app).",asiAsk:"Ingrese la clave para subir fotos",photoBy:"Foto:",qTitle:"Capacidad para subir fotos",qPhotos:"fotos más (aprox.)",qSplit:"Por espacio: ≈ {s} fotos · Por cupo de este mes: {m} subidas (se renueva el día 1).",qStorage:"Espacio usado",qMonth:"Subidas este mes",qNote:"Plan gratuito de Vercel: 1 GB de espacio y un cupo mensual de subidas. Las fotos se comprimen en el celular (≈200 KB) y borrar fotos libera espacio.",qLow:"Quedan pocas subidas: priorice las fotos más importantes.",qFullS:"Se alcanzó el límite gratuito de espacio: borre fotos antiguas para subir nuevas.",qFullM:"Se alcanzó el cupo de subidas de este mes; se renueva el día 1.",prodH:"Fotos de productos (mostrador)",prodP:"Reemplace la imagen de un producto por una foto real: fondo blanco, buena luz, una fruta entera y otra partida.",prodSel:"Producto",prodCam:"Tomar foto",prodGal:"Elegir foto",prodReset:"Restaurar original",prodOk:"Foto de {p} actualizada.",prodResetOk:"Se restauró la imagen original de {p}.",prodCur:"Actual",prodReal:"foto real",prodRef:"referencial",prodCat:"catálogo",lg1:"Pico de producción",lg2:"Disponible",lg3:"Fuera de temporada",lg4:"Mes actual",product:"Producto",
@@ -955,7 +993,7 @@ panelAria:"Nutrition facts and uses",prev:"Previous",next:"Next",close:"Close",c
 tour:"Guided tour",tourOn:"Tour in progress",tourStart:"Start or pause guided tour",
 heroEye:"Agro Exporter · San Cristóbal, Dominican Rep.",heroH:"The Caribbean harvest, <em>hand-picked.</em>",heroP:"From refreshing watermelon to exotic dragon fruit: fruits, roots and vegetables from the finest Dominican growers, carefully selected to arrive fresh at your table and your business.",
 cta1:"Explore catalog",cta3:"Guided tour",stat1:"products",stat2:"in season today",stat3:"harvest months",ringAria:"Brand carousel",
-catEye:"2026 Catalog",catH:"Our <em>selection</em>",catP:"Every product is chosen for its quality, flavor and freshness. Tap a fruit to see its nutrition facts and uses; check its availability directly on WhatsApp.",waAria:"Message us on WhatsApp",ask:"Check availability",askMsg:"Hello, Agro Exportadora Rodríguez Alcantara. I would like to check availability of:",
+catEye:"2026 Catalog",catH:"Our <em>selection</em>",catP:"Every product is chosen for its quality, flavor and freshness. Tap a fruit to see its nutrition facts and uses; check its availability directly on WhatsApp.",waAria:"Message us on WhatsApp",pdf:"Download PDF catalog",pcH:"Product catalog",pcSub:"Fruits, root crops and vegetables from the Dominican Republic",pbReg:"Registration 132844513",prods:"products",pdfWait:"Preparing the catalog…",ask:"Check availability",askMsg:"Hello, Agro Exportadora Rodríguez Alcantara. I would like to check availability of:",
 search:"Search product…",all:"All",inSeasonChip:"In season",tagIn:"In season",tagNext:"Upcoming harvest",unit:"Per box · quote",add:"Add",info:"Nutrition & uses",empty:"No matching products.",
 disc:"Discovered",discOf:"of",
 calEye:"Purchase planning",calH:"Harvest <em>calendar</em>",asiBtn:"How We Work",asiEye:"From the field to your table",asiSub:"Real photos of our harvest, sorting and packing.",asiGo:"Open",asiPinA:"Password",asiLockA:"Lock: open or close to upload photos",asiCam:"Take photo",asiGal:"Choose from gallery",asiCapP:"Description (optional): e.g. Mango harvest in San Cristóbal",asiEmptyH:"We will share our work soon",asiEmptyP:"Here you will see photos of harvesting, sorting and packing.",asiLoading:"Loading photos…",asiWrong:"Wrong PIN.",asiBlocked:"Too many attempts. Please wait 15 minutes.",asiOpened:"Lock open: you can upload photos now.",asiClosed:"Lock closed.",asiUploading:"Uploading {i} of {n}…",asiDone:"Done! {n} photo(s) published.",asiErr:"A photo could not be uploaded. Please try again.",asiDelQ:"Delete this photo?",asiOffline:"The gallery works on the published store (tiendafrutas.vercel.app).",asiAsk:"Enter the PIN to upload photos",photoBy:"Photo:",qTitle:"Photo upload capacity",qPhotos:"more photos (approx.)",qSplit:"By storage: ≈ {s} photos · By this month's allowance: {m} uploads (renews on the 1st).",qStorage:"Storage used",qMonth:"Uploads this month",qNote:"Vercel free plan: 1 GB of storage and a monthly upload allowance. Photos are compressed on the phone (≈200 KB) and deleting photos frees space.",qLow:"Few uploads left: prioritize the most important photos.",qFullS:"Free storage limit reached: delete old photos to upload new ones.",qFullM:"This month's upload allowance is used up; it renews on the 1st.",prodH:"Product photos (display)",prodP:"Replace a product image with a real photo: white background, good light, one whole fruit and one cut.",prodSel:"Product",prodCam:"Take photo",prodGal:"Choose photo",prodReset:"Restore original",prodOk:"Photo of {p} updated.",prodResetOk:"Original image of {p} restored.",prodCur:"Current",prodReal:"real photo",prodRef:"reference",prodCat:"catalog",lg1:"Peak production",lg2:"Available",lg3:"Out of season",lg4:"Current month",product:"Product",
@@ -1146,11 +1184,12 @@ const LEAF=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 function monthsBar(p){return `<div class="months">`+M().map((m,i)=>{const k=i+1;const c=(p.peak.includes(k)?"p":p.avail.includes(k)?(p.peak.length?"a":"p"):"")+(k===NOW?" now":"");return `<span class="${c}" title="${m}"></span>`}).join("")+`</div>`}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);if(e.target.classList.contains("card"))Snd.note(ORDER.indexOf(+e.target.dataset.id),.05)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"});
 const grid=$("#grid");
+let PRINTING=false;window.__setPrinting=v=>PRINTING=v;
 function renderGrid(){
   const q=norm(query);
   const list=P.filter(p=>(cat==="Todos"||p.cat===cat)&&(!onlySeason||p.inSeason)&&(!q||norm(p.name+" "+p.cat+" "+p.desc+" "+EN[p.name][0]+" "+EN[p.name][1]).includes(q)));
   if(!list.length){grid.innerHTML=`<div class="empty">${t("empty")}</div>`;return}
-  grid.innerHTML=list.map((p,i)=>`
+  grid.innerHTML=list.map((p,i)=>(PRINTING&&(i===0||list[i-1].cat!==p.cat)?`<div class="grp-head"><span class="n">${String(CATS.indexOf(p.cat)).padStart(2,"0")}</span><h3>${esc(pCat(p.cat))}</h3><small>${list.filter(x=>x.cat===p.cat).length} ${t("prods")}</small></div>`:"")+`
   <article class="card${seen.has(p.id)?" is-seen":""}" data-id="${p.id}" style="transition-delay:${Math.min(i,8)*55}ms;--d:${-(i%7)*.8}s">
     <div class="media" data-open="${p.id}" role="button" tabindex="0" aria-label="${esc(t("info"))}: ${esc(pName(p))}">
       <span class="sh"></span>
@@ -1236,6 +1275,25 @@ $("#sendBtn").addEventListener("click",()=>{if(!Object.keys(cart).length){Snd.re
 $("#copyBtn").addEventListener("click",async()=>{if(!Object.keys(cart).length)return;try{await navigator.clipboard.writeText(orderText());Snd.send();toastMsg(t("copied"))}catch(e){toastMsg(t("copyFail"))}});
 
 const toast=$("#toast");let tt;
+setTimeout(()=>{
+/* ================= CATÁLOGO PDF ================= */
+(function(){
+  const btn=$("#pdfBtn");let prev=null;
+  function restore(){if(!prev)return;window.__setPrinting(false);cat=prev.cat;onlySeason=prev.onlySeason;query=prev.query;prev=null;renderChips();renderGrid();btn.classList.remove("busy")}
+  addEventListener("afterprint",restore);
+  btn.addEventListener("click",async()=>{
+    Snd.click();btn.classList.add("busy");
+    prev={cat,onlySeason,query};cat="Todos";onlySeason=false;query="";window.__setPrinting(true);renderGrid();
+    $("#printIdx").innerHTML=CATS.slice(1).map((c,i)=>`<span>${String(i+1).padStart(2,"0")}</span><span>${esc(pCat(c))} · ${P.filter(p=>p.cat===c).length} ${t("prods")}</span>`).join("");
+    toastMsg(t("pdfWait"));
+    const imgs=[...document.querySelectorAll("#grid img,.print-cover img,.print-back img")];
+    imgs.forEach(im=>im.loading="eager");
+    grid.querySelectorAll(".card").forEach(c=>c.classList.add("in"));
+    await Promise.all(imgs.map(im=>im.complete&&im.naturalWidth?0:new Promise(r=>{im.addEventListener("load",r,{once:true});im.addEventListener("error",r,{once:true});setTimeout(r,5000)})));
+    window.print();
+  });
+})();
+},0);
 function showToast(p){$("#toastImg").src=p.img;$("#toastTxt").innerHTML=`<b>${esc(pName(p))}</b> ${t("added")}`;toast.querySelector(".ti").style.display="";toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2200)}
 function toastMsg(m){$("#toastTxt").textContent=m;toast.querySelector(".ti").style.display="none";toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2600)}
 
