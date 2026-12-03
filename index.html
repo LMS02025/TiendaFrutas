@@ -530,34 +530,35 @@ label.pick.off{opacity:.4;pointer-events:none}
 .btn-pdf.busy{opacity:.6;pointer-events:none}
 .print-cover,.print-back,.grp-head{display:none}
 @media print{
-  @page{size:A4;margin:12mm}
+  @page{size:A4;margin:10mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;transition:none!important}
   body{background:#fff}
-  .topbar,header.site,.hero,.marquee,.toolbar,#temporadas,#nosotros,footer,.flag,.toast,.npanel,.nscrim,.drawer,.scrim,#asiWrap,.sec-head{display:none!important}
+  .topbar,header.site,.hero,.marquee,.toolbar,#temporadas,#nosotros,footer,.flag,.toast,.npanel,.nscrim,.drawer,.scrim,#asiWrap,.sec-head,.print-back{display:none!important}
   section#catalogo{padding:0!important}
   .wrap{max-width:none!important;padding:0!important}
-  .print-cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:268mm;break-after:page;border-top:3px solid var(--earth)}
-  .print-cover img{width:62mm;margin-bottom:12mm}
-  .print-cover h1{font-family:var(--serif);font-size:32pt;color:var(--forest);margin:0 0 4mm;font-weight:500}
-  .print-cover p{color:var(--muted);font-size:11pt;margin:1mm 0}
-  .print-cover .idx{margin-top:14mm;display:grid;grid-template-columns:auto auto;gap:2mm 10mm;text-align:left;font-size:11pt}
-  .print-cover .idx span:nth-child(odd){color:var(--gold);font-weight:700}
-  .print-back{display:block;break-before:page;padding-top:30mm;text-align:center}
-  .print-back img{width:44mm;margin-bottom:6mm}
-  .print-back p{font-size:11pt;color:var(--ink);margin:2mm 0}
-  .grid{display:block!important;font-size:0;margin-right:-4mm;orphans:1;widows:1}
-  .grid>.grp-head{display:flex;align-items:baseline;gap:4mm;font-size:12px;margin:0 4mm 4mm 0;padding-top:3mm;border-bottom:1px solid var(--line);break-after:avoid}
-  .grp-head .n{font-family:var(--serif);font-size:26pt;line-height:1;color:var(--gold)}
-  .grp-head h3{font-family:var(--serif);font-size:19pt;font-weight:500;color:var(--forest);margin:0}
-  .grp-head small{margin-left:auto;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .grid>.card{display:inline-block!important;vertical-align:top;width:calc(33.333% - 4mm);margin:0 4mm 4mm 0;font-size:12px;opacity:1!important;translate:none!important;transform:none!important;box-shadow:none!important;border:1px solid var(--line);break-inside:avoid}
-  .card .media{aspect-ratio:4/3}
-  .card .ph-wrap{position:absolute!important;inset:5% 8%;width:auto!important;height:auto!important;transform:none!important;translate:none!important;opacity:1!important}
+  .print-cover{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6mm;padding:0 0 4mm;margin-bottom:3mm;border-bottom:2px solid var(--earth)}
+  .print-cover img{width:24mm}
+  .print-cover h1{font-family:var(--serif);font-size:22pt;line-height:1.05;color:var(--forest);margin:0;font-weight:500}
+  .print-cover p{color:var(--muted);font-size:8.5pt;margin:.6mm 0}
+  .print-cover .pc-r{text-align:right;font-size:8pt;color:var(--ink);line-height:1.5}
+  .print-cover .idx{display:none}
+  .grid{display:block!important;font-size:0;margin-right:-3mm;orphans:1;widows:1}
+  .grid>.grp-head{display:flex;align-items:baseline;gap:3mm;font-size:12px;margin:0 3mm 2mm 0;padding-top:1mm;border-bottom:1px solid var(--line);break-after:avoid}
+  .grp-head .n{font-family:var(--serif);font-size:16pt;line-height:1;color:var(--gold)}
+  .grp-head h3{font-family:var(--serif);font-size:13pt;font-weight:500;color:var(--forest);margin:0}
+  .grp-head small{margin-left:auto;font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .grid>.card{display:inline-flex!important;align-items:stretch;vertical-align:top;width:calc(33.333% - 3mm);margin:0 3mm 2mm 0;font-size:12px;opacity:1!important;translate:none!important;transform:none!important;box-shadow:none!important;border:1px solid var(--line);border-radius:2.5mm;break-inside:avoid;overflow:hidden}
+  .card .media{aspect-ratio:auto;width:18mm;height:18mm;flex:none}
+  .card .ph-wrap{position:absolute!important;inset:6%;width:auto!important;height:auto!important;transform:none!important;translate:none!important;opacity:1!important}
   .card .ph-wrap img{width:100%;height:100%;object-fit:contain;translate:none!important;transform:none!important}
   .ask,.info,.seen,.shine,.sh,.refimg,.card .cat,.card .tag{display:none!important}
-  .body{padding:3mm 4mm 4mm}
-  .card h3{font-size:13pt;margin:0 0 1mm}
-  .months{margin:2mm 0 0}
+  .body{padding:1.6mm 2.4mm;border-top:0;border-left:1px solid #f0ebe0;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+  .card h3{font-size:9pt;line-height:1.1;margin:0 0 .4mm}
+  .season{font-size:6.8pt;line-height:1.2;min-height:0;gap:1mm}
+  .season{display:block!important}
+  .season svg{display:none}
+  .months{margin:1.4mm 0 0;gap:.5mm}
+  .months span{height:1.1mm}
 }
 </style>
 </head>
@@ -622,7 +623,7 @@ label.pick.off{opacity:.4;pointer-events:none}
 </div>
 
 <main id="top">
-<div class="print-cover"><img src="img/logo.webp" alt=""><h1 data-i="pcH">Catálogo de productos</h1><p data-i="pcSub">Frutas, víveres y vegetales de la República Dominicana</p><p>2026 – 2027</p><div class="idx" id="printIdx"></div></div>
+<div class="print-cover"><img src="img/logo.webp" alt=""><div><h1 data-i="pcH">Catálogo de productos</h1><p><span data-i="pcSub">Frutas, víveres y vegetales de la República Dominicana</span> · 2026 – 2027</p><div class="idx" id="printIdx"></div></div><div class="pc-r"><b>Agro Exportadora Rodríguez Alcantara S.R.L.</b><br>El Pueblecito, C/ Principal No. 94, San Cristóbal<br>+1 829 477 5951 · @agroexportadora.ra<br><span data-i="pbReg">Registro 132844513</span></div></div>
 <section class="hero" style="padding:0">
   <canvas id="leaves"></canvas>
   <div class="wrap">
