@@ -519,6 +519,11 @@ label.pick.off{opacity:.4;pointer-events:none}
 .asi-light img{max-width:100%;max-height:86vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .asi-light p{color:#e9efe2;text-align:center;margin-top:10px;font-size:14px}
 @media(max-width:600px){.asi-head h3{font-size:28px}.asi-head .sp{margin-left:0;width:100%}.asi-grid{columns:2 150px;padding:14px}.asi-up{margin:12px 14px 0}}
+#cartBtn{display:none!important}
+.wa-btn{color:#1f7a45}
+.ask{width:100%;justify-content:center}
+.ask svg{width:16px;height:16px}
+.ask:hover{background:#1f7a45}
 </style>
 </head>
 <body>
@@ -540,6 +545,7 @@ label.pick.off{opacity:.4;pointer-events:none}
       <button class="icon-btn" id="soundBtn" data-ia="sound" data-it="sound">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><g class="waves"><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></g><g class="x"><path d="M17 9l5 6M22 9l-5 6"/></g></svg>
       </button>
+      <a class="icon-btn wa-btn" id="waBtn" href="https://wa.me/18294775951" target="_blank" rel="noopener" data-ia="waAria" data-it="waAria"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></a>
       <button class="icon-btn" id="cartBtn" data-ia="openCart">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.3 10.4a2 2 0 0 1-2 1.6H8.3a2 2 0 0 1-2-1.6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="badge" id="badge">0</span>
@@ -928,7 +934,7 @@ panelAria:"Información nutricional y usos",prev:"Anterior",next:"Siguiente",clo
 tour:"Recorrido guiado",tourOn:"Recorrido en curso",tourStart:"Iniciar o pausar recorrido guiado",
 heroEye:"Agro Exportadora · San Cristóbal, R. D.",heroH:"La cosecha del Caribe, <em>seleccionada a mano.</em>",heroP:"Desde la refrescante sandía hasta las exóticas pitahayas: frutas, víveres y vegetales de los mejores productores dominicanos, elegidos con esmero para llegar frescos a su mesa y a su negocio.",
 cta1:"Explorar catálogo",cta3:"Recorrido guiado",stat1:"productos",stat2:"en temporada hoy",stat3:"meses de cosecha",ringAria:"Carrusel de la marca",
-catEye:"Catálogo 2026",catH:"Nuestra <em>selección</em>",catP:"Cada producto se elige por su calidad, sabor y frescura. Toque una fruta para ver su información nutricional y sus usos; agréguela a su pedido y le enviaremos una cotización.",
+catEye:"Catálogo 2026",catH:"Nuestra <em>selección</em>",catP:"Cada producto se elige por su calidad, sabor y frescura. Toque una fruta para ver su información nutricional y sus usos; consulte su disponibilidad directamente por WhatsApp.",waAria:"Escríbanos por WhatsApp",ask:"Consultar disponibilidad",askMsg:"Hola, Agro Exportadora Rodríguez Alcantara. Quisiera consultar disponibilidad de:",
 search:"Buscar producto…",all:"Todos",inSeasonChip:"En temporada",tagIn:"En temporada",tagNext:"Próxima cosecha",unit:"Por caja · cotizar",add:"Añadir",info:"Nutrición y usos",empty:"No hay productos que coincidan.",
 disc:"Descubiertos",discOf:"de",
 calEye:"Planificación de compras",calH:"Calendario de <em>cosecha</em>",asiBtn:"Así Trabajamos",asiEye:"Del campo a su mesa",asiSub:"Fotos reales de nuestra cosecha, selección y empaque.",asiGo:"Abrir",asiPinA:"Clave",asiLockA:"Candado: abrir o cerrar para subir fotos",asiCam:"Tomar foto",asiGal:"Elegir de la galería",asiCapP:"Descripción (opcional): ej. Cosecha de mango en San Cristóbal",asiEmptyH:"Pronto compartiremos nuestro trabajo",asiEmptyP:"Aquí verá fotos de la cosecha, la selección y el empaque.",asiLoading:"Cargando fotos…",asiWrong:"Clave incorrecta.",asiBlocked:"Demasiados intentos. Espere 15 minutos.",asiOpened:"Candado abierto: ya puede subir fotos.",asiClosed:"Candado cerrado.",asiUploading:"Subiendo {i} de {n}…",asiDone:"¡Listo! {n} foto(s) publicada(s).",asiErr:"No se pudo subir una foto. Intente de nuevo.",asiDelQ:"¿Eliminar esta foto?",asiOffline:"La galería funciona en la tienda publicada (tiendafrutas.vercel.app).",asiAsk:"Ingrese la clave para subir fotos",photoBy:"Foto:",qTitle:"Capacidad para subir fotos",qPhotos:"fotos más (aprox.)",qSplit:"Por espacio: ≈ {s} fotos · Por cupo de este mes: {m} subidas (se renueva el día 1).",qStorage:"Espacio usado",qMonth:"Subidas este mes",qNote:"Plan gratuito de Vercel: 1 GB de espacio y un cupo mensual de subidas. Las fotos se comprimen en el celular (≈200 KB) y borrar fotos libera espacio.",qLow:"Quedan pocas subidas: priorice las fotos más importantes.",qFullS:"Se alcanzó el límite gratuito de espacio: borre fotos antiguas para subir nuevas.",qFullM:"Se alcanzó el cupo de subidas de este mes; se renueva el día 1.",prodH:"Fotos de productos (mostrador)",prodP:"Reemplace la imagen de un producto por una foto real: fondo blanco, buena luz, una fruta entera y otra partida.",prodSel:"Producto",prodCam:"Tomar foto",prodGal:"Elegir foto",prodReset:"Restaurar original",prodOk:"Foto de {p} actualizada.",prodResetOk:"Se restauró la imagen original de {p}.",prodCur:"Actual",prodReal:"foto real",prodRef:"referencial",prodCat:"catálogo",lg1:"Pico de producción",lg2:"Disponible",lg3:"Fuera de temporada",lg4:"Mes actual",product:"Producto",
@@ -949,7 +955,7 @@ panelAria:"Nutrition facts and uses",prev:"Previous",next:"Next",close:"Close",c
 tour:"Guided tour",tourOn:"Tour in progress",tourStart:"Start or pause guided tour",
 heroEye:"Agro Exporter · San Cristóbal, Dominican Rep.",heroH:"The Caribbean harvest, <em>hand-picked.</em>",heroP:"From refreshing watermelon to exotic dragon fruit: fruits, roots and vegetables from the finest Dominican growers, carefully selected to arrive fresh at your table and your business.",
 cta1:"Explore catalog",cta3:"Guided tour",stat1:"products",stat2:"in season today",stat3:"harvest months",ringAria:"Brand carousel",
-catEye:"2026 Catalog",catH:"Our <em>selection</em>",catP:"Every product is chosen for its quality, flavor and freshness. Tap a fruit to see its nutrition facts and uses; add it to your order and we will send you a quote.",
+catEye:"2026 Catalog",catH:"Our <em>selection</em>",catP:"Every product is chosen for its quality, flavor and freshness. Tap a fruit to see its nutrition facts and uses; check its availability directly on WhatsApp.",waAria:"Message us on WhatsApp",ask:"Check availability",askMsg:"Hello, Agro Exportadora Rodríguez Alcantara. I would like to check availability of:",
 search:"Search product…",all:"All",inSeasonChip:"In season",tagIn:"In season",tagNext:"Upcoming harvest",unit:"Per box · quote",add:"Add",info:"Nutrition & uses",empty:"No matching products.",
 disc:"Discovered",discOf:"of",
 calEye:"Purchase planning",calH:"Harvest <em>calendar</em>",asiBtn:"How We Work",asiEye:"From the field to your table",asiSub:"Real photos of our harvest, sorting and packing.",asiGo:"Open",asiPinA:"Password",asiLockA:"Lock: open or close to upload photos",asiCam:"Take photo",asiGal:"Choose from gallery",asiCapP:"Description (optional): e.g. Mango harvest in San Cristóbal",asiEmptyH:"We will share our work soon",asiEmptyP:"Here you will see photos of harvesting, sorting and packing.",asiLoading:"Loading photos…",asiWrong:"Wrong PIN.",asiBlocked:"Too many attempts. Please wait 15 minutes.",asiOpened:"Lock open: you can upload photos now.",asiClosed:"Lock closed.",asiUploading:"Uploading {i} of {n}…",asiDone:"Done! {n} photo(s) published.",asiErr:"A photo could not be uploaded. Please try again.",asiDelQ:"Delete this photo?",asiOffline:"The gallery works on the published store (tiendafrutas.vercel.app).",asiAsk:"Enter the PIN to upload photos",photoBy:"Photo:",qTitle:"Photo upload capacity",qPhotos:"more photos (approx.)",qSplit:"By storage: ≈ {s} photos · By this month's allowance: {m} uploads (renews on the 1st).",qStorage:"Storage used",qMonth:"Uploads this month",qNote:"Vercel free plan: 1 GB of storage and a monthly upload allowance. Photos are compressed on the phone (≈200 KB) and deleting photos frees space.",qLow:"Few uploads left: prioritize the most important photos.",qFullS:"Free storage limit reached: delete old photos to upload new ones.",qFullM:"This month's upload allowance is used up; it renews on the 1st.",prodH:"Product photos (display)",prodP:"Replace a product image with a real photo: white background, good light, one whole fruit and one cut.",prodSel:"Product",prodCam:"Take photo",prodGal:"Choose photo",prodReset:"Restore original",prodOk:"Photo of {p} updated.",prodResetOk:"Original image of {p} restored.",prodCur:"Current",prodReal:"real photo",prodRef:"reference",prodCat:"catalog",lg1:"Peak production",lg2:"Available",lg3:"Out of season",lg4:"Current month",product:"Product",
@@ -985,14 +991,6 @@ const Snd=(()=>{
     if(ctx)return;
     const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
     ctx=new AC(); master=ctx.createGain(); master.gain.value=on?0.55:0; master.connect(ctx.destination);
-    // ambient wind for the flag
-    const len=ctx.sampleRate*3,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
-    let last=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=last*3.2}
-    wind=ctx.createBufferSource();wind.buffer=buf;wind.loop=true;
-    const bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=500;bp.Q.value=.6;
-    windGain=ctx.createGain();windGain.gain.value=0.0;
-    const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.13;lg.gain.value=220;lfo.connect(lg);lg.connect(bp.frequency);lfo.start();
-    wind.connect(bp);bp.connect(windGain);windGain.connect(master);wind.start();
   }
   function tone(f,t0,dur,type="sine",vol=.2,glide){
     if(!ctx||!on)return;
@@ -1034,7 +1032,7 @@ const Snd=(()=>{
     pop(){if(!ctx)return;const t=ctx.currentTime;tone(520,t,.14,"sine",.13,1100)},
     tour(){if(!ctx)return;const t=ctx.currentTime;[392,523.25,659.25,783.99].forEach((f,i)=>tone(f,t+i*.07,.4,"sine",.09))},
     lang(){if(!ctx)return;const t=ctx.currentTime;tone(660,t,.15,"triangle",.09);tone(990,t+.09,.25,"triangle",.08);noise(t,.2,800,3000,.05)},
-    setWind(v){if(!ctx||!windGain)return;windGain.gain.setTargetAtTime(on?v:0,ctx.currentTime,.4)}
+    setWind(){}
   };
 })();
 
@@ -1042,7 +1040,7 @@ const soundBtn=$("#soundBtn");
 function paintSound(){soundBtn.classList.toggle("muted",!Snd.on);soundBtn.setAttribute("aria-pressed",Snd.on)}
 paintSound();
 soundBtn.addEventListener("click",()=>{Snd.toggle();paintSound();Snd.click()});
-["pointerdown","keydown","touchend"].forEach(ev=>addEventListener(ev,()=>{Snd.resume();Snd.setWind(0.05)},{once:true}));
+["pointerdown","keydown","touchend"].forEach(ev=>addEventListener(ev,()=>{Snd.resume()},{once:true}));
 
 /* ================= ENCABEZADO ================= */
 const hdr=$("#hdr");
@@ -1168,7 +1166,7 @@ function renderGrid(){
       <h3>${esc(pName(p))}</h3>
       <div class="season">${calIcon}${esc(pSeason(p))}</div>
       ${p.avail.length?monthsBar(p):`<div class="months">${"<span></span>".repeat(12)}</div>`}
-      <div class="row"><span class="unit">${t("unit")}</span><button class="add" data-add="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>${t("add")}</button></div>
+      <a class="add ask" href="https://wa.me/18294775951?text=${encodeURIComponent(t("askMsg")+" "+pName(p))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>${t("ask")}</a>
     </div>
   </article>`).join("");
   grid.querySelectorAll(".card").forEach(c=>{io.observe(c);setTimeout(()=>c.style.transitionDelay="0ms",1200)});
